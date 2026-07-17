@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Will You Go On A Date With Me? ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffd6e8,#ffeaf4,#fff7fb);
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    color:#ff4d88;
+    animation:float linear infinite;
+    opacity:.8;
+    z-index:0;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) scale(.5);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.6);
+opacity:0;
+}
+
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(255,0,102,.15);
+}
+
+.teddy{
+    font-size:85px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-10px);
+}
+}
+
+h1{
+    color:#ff2e63;
+    font-size:42px;
+    margin:15px 0;
+    animation:pop 1s infinite alternate;
+}
+
+.subtitle{
+    color:#777;
+    margin-bottom:40px;
+    font-size:18px;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.04);}
+}
+
+.buttons{
+    position:relative;
+    width:600px;
+    height:280px;
+    margin:auto;
+}
+
+button{
+
+padding:16px 35px;
+font-size:20px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 8px 18px rgba(0,0,0,.18);
+
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#yes{
+
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+background:#ff4f8b;
+color:white;
+
+}
+
+#no{
+
+position:absolute;
+left:75%;
+top:15%;
+background:#666;
+color:white;
+
+}
+
+#message{
+
+display:none;
+margin-top:35px;
+font-size:34px;
+color:#ff2e63;
+line-height:1.6;
+
+}
+
+@media(max-width:700px){
+
+.container{
+width:95%;
+padding:25px;
+}
+
+.buttons{
+width:320px;
+height:250px;
+}
+
+h1{
+font-size:30px;
+}
+
+button{
+font-size:16px;
+padding:14px 22px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+
+<div class="heart" style="left:5%;font-size:18px;animation-duration:8s;">❤️</div>
+<div class="heart" style="left:15%;font-size:30px;animation-duration:9s;">💕</div>
+<div class="heart" style="left:28%;font-size:24px;animation-duration:11s;">💖</div>
+<div class="heart" style="left:40%;font-size:32px;animation-duration:10s;">💘</div>
+<div class="heart" style="left:55%;font-size:26px;animation-duration:8s;">💝</div>
+<div class="heart" style="left:70%;font-size:20px;animation-duration:12s;">❤️</div>
+<div class="heart" style="left:85%;font-size:35px;animation-duration:9s;">💕</div>
+<div class="heart" style="left:95%;font-size:22px;animation-duration:10s;">💗</div>
+
+<div class="container">
+
+<div class="teddy">🧸❤️</div>
+
+<h1>Will You Go On A Date With Me?</h1>
+
+<p class="subtitle">
+You would make me the happiest person alive 🥹🌹
+</p>
+
+<div class="buttons">
+
+<button id="yes">
+Yes, I would love to ❤️
+</button>
+
+<button id="no">
+Nope 😅
+</button>
+
+</div>
+
+<div id="message">
+
+🎉 YAYYYYY!!! ❤️<br><br>
+
+You just made my day! 🥹💕<br>
+
+I can't wait to spend a beautiful day with you. 🌹✨<br><br>
+
+🍕🎬🌅 It's officially a DATE! ❤️
+
+</div>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+const message=document.getElementById("message");
+const area=document.querySelector(".buttons");
+
+function moveButton(){
+
+const maxX=area.clientWidth-no.offsetWidth;
+const maxY=area.clientHeight-no.offsetHeight;
+
+let x,y;
+
+do{
+
+x=Math.random()*maxX;
+y=Math.random()*maxY;
+
+}
+while(
+
+x>170 &&
+x<390 &&
+y>80 &&
+y<210
+
+);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+}
+
+no.addEventListener("mouseenter",moveButton);
+no.addEventListener("click",moveButton);
+
+yes.onclick=function(){
+
+document.querySelector(".buttons").style.display="none";
+document.querySelector(".subtitle").style.display="none";
+
+message.style.display="block";
+
+/* Heart Shower */
+
+for(let i=0;i<120;i++){
+
+const heart=document.createElement("div");
+
+heart.innerHTML=["❤️","💕","💖","💘","💝"][Math.floor(Math.random()*5)];
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="-40px";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+heart.style.transition="4s linear";
+heart.style.zIndex="999";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.style.top="110vh";
+heart.style.transform=`rotate(${Math.random()*720}deg)`;
+
+},50);
+
+setTimeout(()=>heart.remove(),4000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
